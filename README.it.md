@@ -14,24 +14,44 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest/download/TimeLog-macOS.zip"><strong>↓ macOS</strong></a> &nbsp; · &nbsp;
-  <a href="../../releases/latest/download/TimeLog-Web.zip"><strong>↓ App web</strong></a> &nbsp; · &nbsp;
-  <a href="../../releases/latest/download/TimeLog.html"><strong>↓ File HTML</strong></a>
+  <a href="#macos"><strong>Compila su macOS</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/LorenzoScali/TimeLog/releases/latest/download/TimeLog-Web.zip"><strong>↓ App web</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/LorenzoScali/TimeLog/releases/latest/download/TimeLog.html"><strong>↓ File HTML</strong></a>
 </p>
 
 ![Oggi in tema chiaro con il timer di Programmazione attivo, quattro sessioni e 45 minuti per raggiungere l’obiettivo](docs/screenshots/today-it.png)
 
-## Come iniziare
+## macOS
 
-Scegli un file in **[Releases](../../releases) → Assets**. Se hai scaricato il codice sorgente, puoi anche aprire il file locale [src/index.html](src/index.html) nel browser.
+Puoi compilare l’app con il cronometro nella barra dei menu sul tuo Mac (macOS 13 o successivi, Apple Silicon o Intel). Bastano i [Command Line Tools per Xcode](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/) di Apple. Se hai già installato questi strumenti o Xcode, passa al punto 2.
+
+**1. Installa gli strumenti una sola volta.** Esegui questo comando nel Terminale e attendi la fine dell’installazione.
+
+```sh
+xcode-select --install
+```
+
+**2. Scarica i sorgenti, compila e avvia l’app.** Nel Terminale, dalla cartella in cui vuoi conservare il progetto, esegui questi comandi.
+
+```sh
+git clone https://github.com/LorenzoScali/TimeLog.git &&
+cd TimeLog &&
+./scripts/build.sh --mac-only &&
+open dist/TimeLog.app
+```
+
+Se hai già i sorgenti, apri il Terminale nella cartella che contiene `scripts/` ed esegui `./scripts/build.sh --mac-only && open dist/TimeLog.app`.
+
+Puoi uscire da TimeLog e spostare `dist/TimeLog.app` in Applicazioni. Lo script applica e verifica una firma locale ad hoc. Per compilare l’app Mac non servono un account sviluppatore Apple, Python o Node.js. La copia ottenuta è destinata all’uso locale e non è notarizzata da Apple.
+
+## Download per il browser
+
+Scegli un file in **[Releases](https://github.com/LorenzoScali/TimeLog/releases) → Assets**. Se hai scaricato il codice sorgente, puoi anche aprire il file locale [src/index.html](src/index.html) nel browser.
 
 | Piattaforma | Download | Primo avvio |
 | --- | --- | --- |
-| macOS 13 o successivi, Apple Silicon e Intel | [TimeLog-macOS.zip](../../releases/latest/download/TimeLog-macOS.zip) | Estrai lo ZIP, trascina `TimeLog.app` in Applicazioni e aprila. |
-| Windows, Linux o macOS | [TimeLog-Web.zip](../../releases/latest/download/TimeLog-Web.zip) | Estrai la cartella e apri `index.html`. Per installare l’app e usarla offline segui la [guida](web/LEGGIMI.txt). |
-| Android o browser desktop | [TimeLog.html](../../releases/latest/download/TimeLog.html) | Apri il file scaricato nel browser. Su Android seleziona Chrome dal gestore dei file. |
-
-**Distribuzione su Mac.** L’app ha una firma locale ad hoc e non è notarizzata da Apple. Se macOS blocca l’app scaricata, puoi compilarla sul tuo Mac o usare la versione web.
+| Windows, Linux o macOS | [TimeLog-Web.zip](https://github.com/LorenzoScali/TimeLog/releases/latest/download/TimeLog-Web.zip) | Estrai la cartella e apri `index.html`. Per installare l’app e usarla offline segui la [guida](web/LEGGIMI.txt). |
+| Android o browser desktop | [TimeLog.html](https://github.com/LorenzoScali/TimeLog/releases/latest/download/TimeLog.html) | Apri il file scaricato nel browser. Su Android seleziona Chrome dal gestore dei file. |
 
 **Salvataggio nel browser.** Registra una breve sessione e riapri lo stesso file per controllare che il browser l’abbia salvata. Se compare **Modalità temporanea**, scegli **Impostazioni → Crea backup** prima di chiudere la pagina.
 
@@ -77,9 +97,9 @@ Per la compilazione completa servono un Mac con gli strumenti di sviluppo Apple,
 ./scripts/test.sh
 ```
 
-La compilazione genera l’app universale per Mac e i tre file da distribuire in `dist/`. I test usano dati temporanei e verificano il salvataggio in SQLite, la ripresa del timer, i backup, la firma dell’app e i due pacchetti web.
+La compilazione genera in `dist/` l’app universale per uso locale sul Mac e i due file da distribuire per il browser. I test usano dati temporanei e verificano il salvataggio in SQLite, la ripresa del timer, i backup, la firma dell’app e i due pacchetti web.
 
-Per generare e verificare solo i pacchetti web su macOS aggiungi `--web-only` a entrambi i comandi. La generazione delle icone usa gli strumenti Apple. Su qualsiasi piattaforma con Node.js puoi eseguire i test dei sorgenti con `node --test tests/app.test.cjs`.
+Per compilare ed eseguire solo i test dell’app Mac aggiungi `--mac-only` a entrambi i comandi. Per i soli pacchetti web usa `--web-only`. La generazione delle icone usa gli strumenti Apple. Su qualsiasi piattaforma con Node.js puoi eseguire i test dei sorgenti con `node --test tests/app.test.cjs`.
 
 | Cartella | Contenuto |
 | --- | --- |
@@ -91,4 +111,4 @@ Per generare e verificare solo i pacchetti web su macOS aggiungi `--web-only` a 
 
 ## Rilasci
 
-Ogni push e pull request avvia il [flusso di verifica](.github/workflows/timelog.yml). L’invio di un tag di versione come `v1.1.0` pubblica anche i tre pacchetti verificati se la versione coincide con `CFBundleShortVersionString` in [Info.plist](macOS/Info.plist) e compare nel [registro delle novità](CHANGELOG.md).
+Ogni push e pull request avvia il [flusso di verifica](.github/workflows/timelog.yml). L’invio di un tag come `v1.1.1` pubblica solo i due pacchetti web se la versione coincide con `CFBundleShortVersionString` in [Info.plist](macOS/Info.plist) e compare nel [registro delle novità](CHANGELOG.md). Su Mac puoi compilare l’app dai sorgenti che GitHub allega alla release.

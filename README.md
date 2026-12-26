@@ -14,24 +14,44 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest/download/TimeLog-macOS.zip"><strong>↓ macOS</strong></a> &nbsp; · &nbsp;
-  <a href="../../releases/latest/download/TimeLog-Web.zip"><strong>↓ Web app</strong></a> &nbsp; · &nbsp;
-  <a href="../../releases/latest/download/TimeLog.html"><strong>↓ Standalone HTML</strong></a>
+  <a href="#macos"><strong>Build on macOS</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/LorenzoScali/TimeLog/releases/latest/download/TimeLog-Web.zip"><strong>↓ Web app</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/LorenzoScali/TimeLog/releases/latest/download/TimeLog.html"><strong>↓ Standalone HTML</strong></a>
 </p>
 
 ![Today in light mode with an active programming timer, four sessions and 45 minutes left to reach the daily goal](docs/screenshots/today-en.png)
 
-## Get started
+## macOS
 
-Choose a file under **[Releases](../../releases) → Assets**. If you have the source code, you can also open [src/index.html](src/index.html) locally in your browser.
+Build the menu bar app on your own Mac (macOS 13 or later, Apple silicon or Intel). You only need Apple's [Command Line Tools for Xcode](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/). If you already have them or Xcode, skip the first step.
+
+**1. Install the tools once.** Run this command in Terminal and wait for the installation to finish.
+
+```sh
+xcode-select --install
+```
+
+**2. Get the source, build and launch.** Run the following in a folder where you want to keep the project.
+
+```sh
+git clone https://github.com/LorenzoScali/TimeLog.git &&
+cd TimeLog &&
+./scripts/build.sh --mac-only &&
+open dist/TimeLog.app
+```
+
+Already have the source? Open Terminal in the folder containing `scripts/` and run `./scripts/build.sh --mac-only && open dist/TimeLog.app`.
+
+You can quit TimeLog and move `dist/TimeLog.app` to Applications. The build applies and verifies a local ad hoc signature. No Apple Developer account, Python or Node.js is required for the Mac app. The resulting copy is for local use and has not been notarized by Apple.
+
+## Web downloads
+
+Choose a file under **[Releases](https://github.com/LorenzoScali/TimeLog/releases) → Assets**. If you have the source code, you can also open [src/index.html](src/index.html) locally in your browser.
 
 | Platform | Download | First launch |
 | --- | --- | --- |
-| macOS 13 or later, Apple silicon or Intel | [TimeLog-macOS.zip](../../releases/latest/download/TimeLog-macOS.zip) | Unzip, move `TimeLog.app` to Applications and open it. |
-| Windows, Linux or macOS | [TimeLog-Web.zip](../../releases/latest/download/TimeLog-Web.zip) | Extract the folder and open `index.html`. Follow the [installation guide](web/README.txt) to install it for offline use. |
-| Android or a desktop browser | [TimeLog.html](../../releases/latest/download/TimeLog.html) | Open the downloaded file in a browser. On Android, choose Chrome from your file manager. |
-
-**Mac distribution.** The app uses an ad hoc signature and has not been notarized by Apple. If macOS blocks the downloaded app, you can build it locally or use the web version.
+| Windows, Linux or macOS | [TimeLog-Web.zip](https://github.com/LorenzoScali/TimeLog/releases/latest/download/TimeLog-Web.zip) | Extract the folder and open `index.html`. Follow the [installation guide](web/README.txt) to install it for offline use. |
+| Android or a desktop browser | [TimeLog.html](https://github.com/LorenzoScali/TimeLog/releases/latest/download/TimeLog.html) | Open the downloaded file in a browser. On Android, choose Chrome from your file manager. |
 
 **Browser storage.** Record a short session and reopen the same file to check that your browser saves it. If you see **Temporary mode**, use **Settings → Create backup** before closing the page.
 
@@ -77,9 +97,9 @@ For the complete build, use a Mac with Apple's developer tools, Python 3 and Nod
 ./scripts/test.sh
 ```
 
-The build creates the universal Mac app and the three downloads in `dist/`. Tests run on temporary data and check SQLite persistence, timer recovery, backups, the app signature and both web packages.
+The build creates a local universal Mac app and two web downloads in `dist/`. Tests run on temporary data and check SQLite persistence, timer recovery, backups, the app signature and both web packages.
 
-To build and test just the web packages on macOS, pass `--web-only` to both scripts. Packaging uses Apple's tools to generate icons. On any platform with Node.js, run the source tests with `node --test tests/app.test.cjs`.
+Pass `--mac-only` to both scripts for just the Mac app and its native tests. Use `--web-only` for web packaging and tests. Packaging uses Apple's tools to generate icons. On any platform with Node.js, run the source tests with `node --test tests/app.test.cjs`.
 
 | Directory | Contents |
 | --- | --- |
@@ -91,4 +111,4 @@ To build and test just the web packages on macOS, pass `--web-only` to both scri
 
 ## Releases
 
-Pushes and pull requests run the [build workflow](.github/workflows/timelog.yml). A pushed version tag such as `v1.1.0` also publishes the three tested downloads if it matches `CFBundleShortVersionString` in [Info.plist](macOS/Info.plist) and has an entry in the [changelog](CHANGELOG.md).
+Pushes and pull requests run the [build workflow](.github/workflows/timelog.yml). A pushed version tag such as `v1.1.1` publishes only the two web downloads if it matches `CFBundleShortVersionString` in [Info.plist](macOS/Info.plist) and has an entry in the [changelog](CHANGELOG.md). Mac users can build from the source archives attached by GitHub.
