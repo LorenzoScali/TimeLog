@@ -1,0 +1,27 @@
+TimeLog per Android, Windows e Linux
+
+Per provarlo senza installazione, estrai lo ZIP e apri index.html in un browser.
+Su Android scegli Chrome dal gestore file, fuori dall’anteprima dello ZIP o della chat.
+Se appare Modalità temporanea, usa Impostazioni → Crea backup prima di chiudere.
+Per verificare il salvataggio, crea una materia di prova e riapri lo stesso file.
+Per installare l’app sul telefono, la cartella web può essere servita da un sito HTTPS.
+L’indirizzo 127.0.0.1 indicato sotto funziona solo sul computer che avvia il server.
+
+Per installarlo come applicazione web, estrai tutta la cartella e apri un terminale al suo interno.
+Con Python 3 esegui il comando adatto al tuo sistema.
+
+Windows
+py -3 -m http.server 8765 --bind 127.0.0.1
+
+Linux
+python3 -m http.server 8765 --bind 127.0.0.1
+
+Apri http://127.0.0.1:8765/index.html in Chrome o Edge e scegli Installa TimeLog.
+Dopo l’installazione e il caricamento completo puoi fermare il server con Ctrl+C.
+La versione installata usa una copia locale dell’interfaccia per lavorare offline.
+
+Le sessioni sono conservate nel profilo del browser. Mantieni lo stesso indirizzo e la stessa porta.
+Il file aperto direttamente e la versione installata hanno archivi separati.
+Per passare da una versione all’altra o cambiare computer usa Impostazioni → Crea backup e
+poi Ripristina backup sul dispositivo di destinazione. Il ripristino sostituisce i dati locali.
+Prima di cancellare i dati del browser conserva una copia JSON.

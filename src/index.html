@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#3169ec">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>TimeLog</title>
+  <link rel="icon" href="tempo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="i18n.js"></script>
+  <script defer src="storage.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <div id="storageWarning" role="alert" hidden></div>
+  <main id="main"><p>TimeLog…</p></main>
+  <input type="file" id="backupFile" accept=".json,application/json" hidden>
+  <dialog id="dialog"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

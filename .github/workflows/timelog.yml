@@ -1,0 +1,62 @@
+name: Build, test and release
+
+"on": [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build universal macOS and web packages
+        run: ./scripts/build.sh
+      - name: Test sources and packaged apps
+        run: ./scripts/test.sh
+      - name: Check release version and extract notes
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(plutil -extract CFBundleShortVersionString raw -o - macOS/Info.plist)
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match app version $version"
+            exit 1
+          fi
+          awk -v v="$version" '/^## / { show = ($2 == v); next } show' CHANGELOG.md > dist/release-notes.md
+          test -s dist/release-notes.md
+      - name: Pass the verified packages to the release job
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v7
+        with:
+          name: timelog-release
+          if-no-files-found: error
+          path: |
+            dist/TimeLog-macOS.zip
+            dist/TimeLog-Web.zip
+            dist/TimeLog.html
+            dist/release-notes.md
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: timelog-release
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "TimeLog ${GITHUB_REF_NAME#v}" --notes-file release-notes.md \
+            TimeLog-macOS.zip TimeLog-Web.zip TimeLog.html

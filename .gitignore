@@ -1,0 +1,21 @@
+# Build products
+.build/
+dist/
+# Local shortcut to the standalone build. The source lives in src/.
+/index.html
+
+# Local data and personal exports
+*.sqlite
+*.sqlite-*
+TimeLog-backup-*.json
+TimeLog-sessioni-*.csv
+TimeLog-sessions-*.csv
+
+# Local tools and macOS
+.DS_Store
+*.xcuserstate
+*.log
+__pycache__/
+.env
+.env.*
+!.env.example
